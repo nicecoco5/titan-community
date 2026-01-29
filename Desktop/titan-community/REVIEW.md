@@ -59,3 +59,31 @@ npm run dev
 - **Build Command**: `npm run build`
 - **Publish Directory**: `frontend/dist`
 - **Functions Directory**: `backend/.netlify/functions`
+
+##Netlify 배포를 위한 설정 작업을 완료했습니다.
+
+작업 내용:
+
+패키지 설치: backend 폴더에 serverless-http 설치 완료.
+엔트리 포인트 수정: 
+backend/src/index.ts에 로컬/배포 환경 분기 로직(조건부 export) 추가.
+설정 파일 생성: 루트 경로에 netlify.toml 파일을 생성하여 다음 설정 적용:
+Build Command: npm run build
+Publish Directory: dist
+Functions Directory: backend/dist (빌드된 백엔드 코드 위치)
+Redirects: /api/* 요청을 백엔드 함수로 연결.
+주의사항: Netlify에 배포할 때, Environment Variables (환경 변수) 설정이 필요합니다. Netlify 대시보드에서 DATABASE_URL, JWT_SECRET, GEMINI_API_KEY 등을 꼭 설정해주세요.
+
+이제 GitHub에 푸시하고 Netlify와 연동하면 배포가 진행될 것입니다.
+이제 Netlify에서 배포를 진행하실 수 있습니다.
+
+Netlify 배포 절차:
+
+Netlify 로그인 및 'Import from Git' 선택.
+GitHub 선택 후 titan-community 저장소 연결.
+Build settings 확인 (자동으로 인식될 것입니다):
+Base directory: (비워둠)
+Build command: npm run build
+Publish directory: dist
+Environment variables (환경 변수) 설정 확인:
+DATABASE_URL, DIRECT_URL, JWT_SECRET, GEMINI_API_KEY, FRONTEND_URL 등을 설정해주세요.
